@@ -1,0 +1,12 @@
+@use 'sass:math';
+
+@function rem($pixels) {
+  // If $pixels has a unit, throw an error
+  @if math.is-unitless($pixels) {
+    @return math.div($pixels, 16) + rem;
+  }
+  // Otherwise (else) devide $pixels by 16 to return rems
+  @else {
+    @error 'Don\'t use units when using the rem() function; only numbers.';
+  }
+}

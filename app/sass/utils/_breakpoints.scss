@@ -1,0 +1,28 @@
+@use 'functions' as *;
+
+$breakpoints_up: (
+  'small': rem(685),
+  'medium': rem(992),
+  'large': rem(1024),
+  'xlarge': rem(1440),
+);
+
+$breakpoints_down: (
+  'xxsmall': rem(374.98),
+  'xsmall': rem(684.98),
+  'small': rem(991.98),
+  'medium': rem(1023.98),
+  'large': rem(1439.98),
+);
+
+@mixin breakpoint_up($size) {
+  @media (min-width: map-get($breakpoints_up, $size)) {
+    @content;
+  }
+}
+
+@mixin breakpoint_down($size) {
+  @media (max-width: map-get($breakpoints_down, $size)) {
+    @content;
+  }
+}

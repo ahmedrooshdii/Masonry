@@ -1,0 +1,36 @@
+@use '../utils' as *;
+
+.masonry {
+  column-count: 6;
+  column-gap: 16px;
+
+  @include breakpoint_down('xlarge') {
+    column-count: 6;
+  }
+
+  @include breakpoint_down('large') {
+    column-count: 5;
+  }
+
+  @include breakpoint_down('medium') {
+    column-count: 4;
+  }
+
+  @include breakpoint_down('small') {
+    column-count: 3;
+  }
+
+  @include breakpoint_down('xsmall') {
+    column-count: 2;
+  }
+
+  @include breakpoint_down('xxsmall') {
+    column-count: 1;
+  }
+}
+
+.wrapper {
+  width: 90%;
+  margin-block: 60px;
+  margin-inline: auto;
+}
